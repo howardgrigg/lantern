@@ -1,0 +1,146 @@
+name: Lantern
+options:
+  bundleIdPrefix: nz.co.cityonahill
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+packages:
+  LanternKit:
+    path: LanternKit
+targets:
+  Lantern:
+    type: application
+    platform: macOS
+    sources:
+      - path: Lantern
+        excludes:
+          - "Support/lantern-watchdog"
+          - "Support/nz.co.cityonahill.Lantern.watchdog.plist"
+      - path: Lantern/Support/lantern-watchdog
+        buildPhase: none
+    dependencies:
+      - target: LanternNDIHelper
+        embed: true
+      - target: LanternNDIHelperB
+        embed: true
+      - package: LanternKit
+        product: LanternCore
+      - package: LanternKit
+        product: LanternSources
+      - package: LanternKit
+        product: LanternCompositor
+      - package: LanternKit
+        product: LanternAudio
+      - package: LanternKit
+        product: LanternOutput
+      - package: LanternKit
+        product: LanternControl
+      - package: LanternKit
+        product: LanternIntegrations
+      - package: LanternKit
+        product: LanternEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nz.co.cityonahill.Lantern
+        PRODUCT_NAME: Lantern
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Lantern/Support/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Lantern/Support/Lantern.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    preBuildScripts:
+      - name: SwiftLint
+        basedOnDependencyAnalysis: false
+        script: |
+          # Section 7.1 coding rules. Fails the build on a violation when
+          # SwiftLint is installed (brew install swiftlint); warns otherwise.
+          export PATH="/opt/homebrew/bin:$PATH"
+          if command -v swiftlint >/dev/null 2>&1; then
+            swiftlint lint --strict --config "${SRCROOT}/.swiftlint.yml" "${SRCROOT}/Lantern" "${SRCROOT}/LanternNDIHelper" "${SRCROOT}/LanternKit/Sources"
+          else
+            echo "warning: SwiftLint isn't installed, so the section 7.1 rules weren't checked (brew install swiftlint)"
+          fi
+    postBuildScripts:
+      - name: Install relaunch watchdog
+        basedOnDependencyAnalysis: false
+        script: |
+          # The launchd agent (plan 7.4) must live inside the bundle for SMAppService.
+          set -e
+          AGENTS="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LaunchAgents"
+          mkdir -p "$AGENTS"
+          cp "${SRCROOT}/Lantern/Support/nz.co.cityonahill.Lantern.watchdog.plist" "$AGENTS/"
+          cp "${SRCROOT}/Lantern/Support/lantern-watchdog" "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Resources/lantern-watchdog"
+          chmod +x "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Resources/lantern-watchdog"
+  # The camera helper (plan 7.4): NDI runs here so a crash in the NDI
+  # library only kills this process. Embedded in Contents/XPCServices.
+  LanternNDIHelper:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: LanternNDIHelper
+        excludes:
+          - "Info.plist"
+          - "LanternNDIHelper.entitlements"
+    dependencies:
+      - package: LanternKit
+        product: LanternCore
+      - package: LanternKit
+        product: LanternSources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nz.co.cityonahill.Lantern.NDIHelper
+        PRODUCT_NAME: LanternNDIHelper
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: LanternNDIHelper/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LanternNDIHelper/LanternNDIHelper.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  # A second copy (see NDIHelper.serviceNames): launchd throttles relaunching
+  # a crashed service for 10 s, so Lantern alternates between the two.
+  LanternNDIHelperB:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: LanternNDIHelper
+        excludes:
+          - "Info.plist"
+          - "LanternNDIHelper.entitlements"
+    dependencies:
+      - package: LanternKit
+        product: LanternCore
+      - package: LanternKit
+        product: LanternSources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nz.co.cityonahill.Lantern.NDIHelperB
+        PRODUCT_NAME: LanternNDIHelperB
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: LanternNDIHelper/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LanternNDIHelper/LanternNDIHelper.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+schemes:
+  Lantern:
+    build:
+      targets:
+        Lantern: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Lantern's relaunch watchdog (plan section 7.4), run by launchd every 10 s.
+# If the live-state journal says we were live and Lantern isn't running,
+# reopen it; Lantern then resumes the stream (after a short, cancellable
+# countdown). Gives up if the journal is stale (Lantern last wrote it more
+# than 30 minutes ago) or after 5 relaunches in 30 minutes, so a Lantern
+# that crashes at launch can't loop forever.
+DIR="$HOME/Library/Application Support/Lantern"
+JOURNAL="$DIR/live-journal.json"
+COUNT="$DIR/watchdog-relaunches"
+[ -f "$JOURNAL" ] || exit 0
+grep -q '"live" *: *true' "$JOURNAL" || exit 0
+pgrep -xq Lantern && exit 0
+# Stale journal: the live session ended long ago.
+[ -n "$(find "$JOURNAL" -mmin -30 2>/dev/null)" ] || exit 0
+# Relaunch budget.
+if [ -f "$COUNT" ] && [ -n "$(find "$COUNT" -mmin -30 2>/dev/null)" ]; then
+  n=$(cat "$COUNT" 2>/dev/null || echo 0)
+else
+  n=0
+fi
+if [ "$n" -ge 5 ]; then
+  logger -t Lantern "Watchdog: Lantern keeps stopping; not relaunching again"
+  exit 0
+fi
+echo $((n + 1)) > "$COUNT"
+APP="$(cd "$(dirname "$0")/../.." && pwd)"
+logger -t Lantern "Watchdog: Lantern isn't running but was live; relaunching ($((n + 1)))"
+open -a "$APP" --args --resume

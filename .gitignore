@@ -1,0 +1,7 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+LanternKit/.build/
+LanternKit/.swiftpm/
+*.xcuserstate
+build/

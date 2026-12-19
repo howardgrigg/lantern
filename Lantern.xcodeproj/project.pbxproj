@@ -1,0 +1,876 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11D13FB603B291D739D590E8 /* LanternIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = 2759182F6ED04500003EAD66 /* LanternIntegrations */; };
+		145D023A68CCA80EB79F01D0 /* MetalPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C1EF6C294037A000EB74D3 /* MetalPreviewView.swift */; };
+		1CE16623700973BFEB5A010A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0579D23D202FF9C2838F7D7B /* main.swift */; };
+		204F8B207253EF658EDB5484 /* Snapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEED56CFB2685450A06BF969 /* Snapshots.swift */; };
+		236650B1CBC6F7C4EBE88DF0 /* LayoutModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8982FD0FCA7E8E540CF805AF /* LayoutModeView.swift */; };
+		26E149A495F0835B51929B2F /* LanternEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 97E01CAEA12C51C2AAF4EB42 /* LanternEngine */; };
+		2807EFEE223366D400E07714 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = B583AE34ACB3B2B8962EDAA3 /* Support.swift */; };
+		30AFBBC7F7A3305FE56BD656 /* LiveControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3DD8515B0FAB830C78B6AB /* LiveControls.swift */; };
+		3CB5F96F44E9B397CD4D3BB7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0579D23D202FF9C2838F7D7B /* main.swift */; };
+		3F35D759BFB38A80F08E78FB /* Banners.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EFA5904B40256B4D763E2B /* Banners.swift */; };
+		4460AC402B5D301A89325E7F /* CameraInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C4D74ACB6601474E64082D /* CameraInspector.swift */; };
+		4969C774CA138CEB93BA35C0 /* LanternCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F0DBFE23B44A4D2673ED49E /* LanternCore */; };
+		4C5AC7730FEF624A57A241D8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3015F7C4F94F0004D12344D8 /* SettingsView.swift */; };
+		52D74D4F404FE062B1DAC64B /* LanternSources in Frameworks */ = {isa = PBXBuildFile; productRef = FD039F6798921939CFD113D7 /* LanternSources */; };
+		556EB173BD84F4CFAE71DF15 /* Meter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECA69ED2ABF4C2617CDC697 /* Meter.swift */; };
+		58FAD4E4EB58507DEE243D6F /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA27B89035758631D559C8E /* Diagnostics.swift */; };
+		59147BB431A2A7900F9F52FE /* LanternCore in Frameworks */ = {isa = PBXBuildFile; productRef = B407443849C201F8960ADE8A /* LanternCore */; };
+		5B6123F51AEB664B7FE2A554 /* LanternCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5B37B500B55C90303016A901 /* LanternCore */; };
+		5C5357E1ABEF582AABEEE0E8 /* Advice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7683C2F005C7B581D92B80 /* Advice.swift */; };
+		6D5B5A7B438092F44F65FA1E /* SundayChecklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917BF4D06EC3189BB2635A7D /* SundayChecklist.swift */; };
+		733641495DA584611F56AB9D /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F1BAA7866BC7994A8111119 /* MainView.swift */; };
+		7478389E74EE89434BFEC05E /* AppModel+CameraPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15095D8F12A5CEF8E7867DE1 /* AppModel+CameraPicture.swift */; };
+		8E2E114B7817228471F733D3 /* LanternApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67CD30C8921055F3A4829650 /* LanternApp.swift */; };
+		94919EE340D5EA959F4EEED3 /* SceneStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05042A229C85424EE106E36 /* SceneStrip.swift */; };
+		9B0ABFEE19D4B747169641E5 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59CBD28B9B5086E3F5CE1976 /* SetupView.swift */; };
+		9FDCCA0DC1183420DFBB334F /* CameraPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE7CA527277AEBD03E60A7E /* CameraPicture.swift */; };
+		A610BD8947EFDA8AEBD84430 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF1751CD84BBB63A6751F75 /* AppModel.swift */; };
+		AA69BE6F58926A19BF955964 /* LanternNDIHelperB.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = 50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		ABE3DFB52C3AC92D1727022D /* LanternNDIHelper.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = F8366196B99560FEE19AE0A8 /* LanternNDIHelper.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B1F20A571A71EA47CE22117A /* HealthDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BAB434632E4C5F0701B4DE /* HealthDetail.swift */; };
+		B9B7CD96FCB8A5BDE8449295 /* CameraControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9455F768A9893AA6F99EBE2D /* CameraControls.swift */; };
+		BCACC40BDF1D2C7977D5423D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E0EF35A49516F36127E1A0A7 /* Assets.xcassets */; };
+		C1BE0B019444BBEFF0003C8E /* LanternAudio in Frameworks */ = {isa = PBXBuildFile; productRef = BF525222B12A6876A4121406 /* LanternAudio */; };
+		C67DCFC3DCE8E5663571DDC3 /* CameraHelperTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = B563EDA8FA92337ACC0BDDE6 /* CameraHelperTest.swift */; };
+		C76D389EA34758FF4EAA0E01 /* SetupAssistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = C617A5BD161275E77670C1D6 /* SetupAssistant.swift */; };
+		C981AA1F13861DDADF8AA76A /* LanternControl in Frameworks */ = {isa = PBXBuildFile; productRef = DA377ED4F3C012B1312399B2 /* LanternControl */; };
+		E18A4F8D9C0909EB888BEB68 /* ProgramMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BE8BFBAA94E02B0BB4DEAF /* ProgramMonitor.swift */; };
+		ED2E2F858A75AF7A07A7EBAC /* LanternCompositor in Frameworks */ = {isa = PBXBuildFile; productRef = E20EFD781B56710DA3DAC7D5 /* LanternCompositor */; };
+		F1DCFD054E75521621646323 /* LanternSources in Frameworks */ = {isa = PBXBuildFile; productRef = FC6EEC869F7AC0C0C1DF937C /* LanternSources */; };
+		F2039C146E68EB13498E624F /* LanternOutput in Frameworks */ = {isa = PBXBuildFile; productRef = E90C9F56736104EBE1E89DC9 /* LanternOutput */; };
+		FE8E5458634C33160E9B5B6B /* LanternSources in Frameworks */ = {isa = PBXBuildFile; productRef = F86A7E0ED3CC96940ACFC68F /* LanternSources */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2B7282E4CB0A0B8FD254098D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1FD4793E620B03F69A351D37 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 085477218036F03C9EA3CAD3;
+			remoteInfo = LanternNDIHelperB;
+		};
+		ECA3DC7DADA6943C48DCCE2E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1FD4793E620B03F69A351D37 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1C31A4484BD8CB2716C40DAB;
+			remoteInfo = LanternNDIHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		311FD84E713615FA6DFE6D40 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/XPCServices";
+			dstSubfolderSpec = 16;
+			files = (
+				ABE3DFB52C3AC92D1727022D /* LanternNDIHelper.xpc in CopyFiles */,
+				AA69BE6F58926A19BF955964 /* LanternNDIHelperB.xpc in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0579D23D202FF9C2838F7D7B /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		0BD5C9E6D63154EEC21FF075 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		13EFA5904B40256B4D763E2B /* Banners.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Banners.swift; sourceTree = "<group>"; };
+		15095D8F12A5CEF8E7867DE1 /* AppModel+CameraPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+CameraPicture.swift"; sourceTree = "<group>"; };
+		1EA27B89035758631D559C8E /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
+		2BE7CA527277AEBD03E60A7E /* CameraPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicture.swift; sourceTree = "<group>"; };
+		2F3DD8515B0FAB830C78B6AB /* LiveControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveControls.swift; sourceTree = "<group>"; };
+		3015F7C4F94F0004D12344D8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3F1BAA7866BC7994A8111119 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		47C4D74ACB6601474E64082D /* CameraInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraInspector.swift; sourceTree = "<group>"; };
+		50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = LanternNDIHelperB.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+		59CBD28B9B5086E3F5CE1976 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		67CD30C8921055F3A4829650 /* LanternApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanternApp.swift; sourceTree = "<group>"; };
+		68C1EF6C294037A000EB74D3 /* MetalPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPreviewView.swift; sourceTree = "<group>"; };
+		6C7683C2F005C7B581D92B80 /* Advice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Advice.swift; sourceTree = "<group>"; };
+		6CC5CC2E7DDE09CA2E94E7BB /* LanternKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LanternKit; path = LanternKit; sourceTree = SOURCE_ROOT; };
+		7CF3433072C62A19BB9831C6 /* lantern-watchdog */ = {isa = PBXFileReference; path = "lantern-watchdog"; sourceTree = "<group>"; };
+		8982FD0FCA7E8E540CF805AF /* LayoutModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutModeView.swift; sourceTree = "<group>"; };
+		8CF1751CD84BBB63A6751F75 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		917BF4D06EC3189BB2635A7D /* SundayChecklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SundayChecklist.swift; sourceTree = "<group>"; };
+		9455F768A9893AA6F99EBE2D /* CameraControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraControls.swift; sourceTree = "<group>"; };
+		9ECA69ED2ABF4C2617CDC697 /* Meter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meter.swift; sourceTree = "<group>"; };
+		A05042A229C85424EE106E36 /* SceneStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneStrip.swift; sourceTree = "<group>"; };
+		AEED56CFB2685450A06BF969 /* Snapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshots.swift; sourceTree = "<group>"; };
+		B563EDA8FA92337ACC0BDDE6 /* CameraHelperTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraHelperTest.swift; sourceTree = "<group>"; };
+		B583AE34ACB3B2B8962EDAA3 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		C617A5BD161275E77670C1D6 /* SetupAssistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupAssistant.swift; sourceTree = "<group>"; };
+		C8DE4AF0E73C104C8FD47D5E /* Lantern.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Lantern.entitlements; sourceTree = "<group>"; };
+		CF0D7C16F90B36C75E0A17B4 /* Lantern.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lantern.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0BAB434632E4C5F0701B4DE /* HealthDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDetail.swift; sourceTree = "<group>"; };
+		E0EF35A49516F36127E1A0A7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E4BE8BFBAA94E02B0BB4DEAF /* ProgramMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramMonitor.swift; sourceTree = "<group>"; };
+		F8366196B99560FEE19AE0A8 /* LanternNDIHelper.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = LanternNDIHelper.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		666E5D99094D7A2308DE4B42 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4969C774CA138CEB93BA35C0 /* LanternCore in Frameworks */,
+				52D74D4F404FE062B1DAC64B /* LanternSources in Frameworks */,
+				ED2E2F858A75AF7A07A7EBAC /* LanternCompositor in Frameworks */,
+				C1BE0B019444BBEFF0003C8E /* LanternAudio in Frameworks */,
+				F2039C146E68EB13498E624F /* LanternOutput in Frameworks */,
+				C981AA1F13861DDADF8AA76A /* LanternControl in Frameworks */,
+				11D13FB603B291D739D590E8 /* LanternIntegrations in Frameworks */,
+				26E149A495F0835B51929B2F /* LanternEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		809E12DE52A77B019AFF6E64 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B6123F51AEB664B7FE2A554 /* LanternCore in Frameworks */,
+				FE8E5458634C33160E9B5B6B /* LanternSources in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97E73B7D269D748A01138197 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59147BB431A2A7900F9F52FE /* LanternCore in Frameworks */,
+				F1DCFD054E75521621646323 /* LanternSources in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03B2D6310006AAFDE1DB3E0E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E0EF35A49516F36127E1A0A7 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0499BA1FBEA9F9B60B19A3FE /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				3015F7C4F94F0004D12344D8 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		0E4E0C07D9603253ABCAF3B7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6C7683C2F005C7B581D92B80 /* Advice.swift */,
+				8CF1751CD84BBB63A6751F75 /* AppModel.swift */,
+				15095D8F12A5CEF8E7867DE1 /* AppModel+CameraPicture.swift */,
+				B563EDA8FA92337ACC0BDDE6 /* CameraHelperTest.swift */,
+				1EA27B89035758631D559C8E /* Diagnostics.swift */,
+				67CD30C8921055F3A4829650 /* LanternApp.swift */,
+				AEED56CFB2685450A06BF969 /* Snapshots.swift */,
+				B583AE34ACB3B2B8962EDAA3 /* Support.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		377E54D91C9E0D1348DF51F8 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				0BD5C9E6D63154EEC21FF075 /* Info.plist */,
+				7CF3433072C62A19BB9831C6 /* lantern-watchdog */,
+				C8DE4AF0E73C104C8FD47D5E /* Lantern.entitlements */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		37CFF0C205492DEA6A25466B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CF0D7C16F90B36C75E0A17B4 /* Lantern.app */,
+				F8366196B99560FEE19AE0A8 /* LanternNDIHelper.xpc */,
+				50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4C7974B9C323B0F2E4D6968C /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				47C4D74ACB6601474E64082D /* CameraInspector.swift */,
+				2BE7CA527277AEBD03E60A7E /* CameraPicture.swift */,
+				3F1BAA7866BC7994A8111119 /* MainView.swift */,
+				E4BE8BFBAA94E02B0BB4DEAF /* ProgramMonitor.swift */,
+				A05042A229C85424EE106E36 /* SceneStrip.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		5772FEC9C0CAEB33598F932D /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				8982FD0FCA7E8E540CF805AF /* LayoutModeView.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		79A51CEB4B09484E37E947FF = {
+			isa = PBXGroup;
+			children = (
+				C6A351E88BF16F0479D834A6 /* Lantern */,
+				89B2078BB118391365A55C8A /* LanternNDIHelper */,
+				9E53215F9625EAFC7B4E6EE5 /* Packages */,
+				37CFF0C205492DEA6A25466B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		802916E361F3530876F89674 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				13EFA5904B40256B4D763E2B /* Banners.swift */,
+				9455F768A9893AA6F99EBE2D /* CameraControls.swift */,
+				D0BAB434632E4C5F0701B4DE /* HealthDetail.swift */,
+				2F3DD8515B0FAB830C78B6AB /* LiveControls.swift */,
+				68C1EF6C294037A000EB74D3 /* MetalPreviewView.swift */,
+				9ECA69ED2ABF4C2617CDC697 /* Meter.swift */,
+				C617A5BD161275E77670C1D6 /* SetupAssistant.swift */,
+				59CBD28B9B5086E3F5CE1976 /* SetupView.swift */,
+				917BF4D06EC3189BB2635A7D /* SundayChecklist.swift */,
+				4C7974B9C323B0F2E4D6968C /* Main */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		89B2078BB118391365A55C8A /* LanternNDIHelper */ = {
+			isa = PBXGroup;
+			children = (
+				0579D23D202FF9C2838F7D7B /* main.swift */,
+			);
+			path = LanternNDIHelper;
+			sourceTree = "<group>";
+		};
+		9E53215F9625EAFC7B4E6EE5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				6CC5CC2E7DDE09CA2E94E7BB /* LanternKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C6A351E88BF16F0479D834A6 /* Lantern */ = {
+			isa = PBXGroup;
+			children = (
+				0E4E0C07D9603253ABCAF3B7 /* App */,
+				5772FEC9C0CAEB33598F932D /* Layout */,
+				03B2D6310006AAFDE1DB3E0E /* Resources */,
+				0499BA1FBEA9F9B60B19A3FE /* Settings */,
+				377E54D91C9E0D1348DF51F8 /* Support */,
+				802916E361F3530876F89674 /* Views */,
+			);
+			path = Lantern;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		085477218036F03C9EA3CAD3 /* LanternNDIHelperB */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC77351ED325AB0F6C91AE8F /* Build configuration list for PBXNativeTarget "LanternNDIHelperB" */;
+			buildPhases = (
+				4D63B8104E8C76C88926AE49 /* Sources */,
+				97E73B7D269D748A01138197 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LanternNDIHelperB;
+			packageProductDependencies = (
+				B407443849C201F8960ADE8A /* LanternCore */,
+				FC6EEC869F7AC0C0C1DF937C /* LanternSources */,
+			);
+			productName = LanternNDIHelperB;
+			productReference = 50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */;
+			productType = "com.apple.product-type.xpc-service";
+		};
+		1C31A4484BD8CB2716C40DAB /* LanternNDIHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4FF5051FE6EAB98E0C1E8867 /* Build configuration list for PBXNativeTarget "LanternNDIHelper" */;
+			buildPhases = (
+				1D98A9B6CAF89AE9C51F9081 /* Sources */,
+				809E12DE52A77B019AFF6E64 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LanternNDIHelper;
+			packageProductDependencies = (
+				5B37B500B55C90303016A901 /* LanternCore */,
+				F86A7E0ED3CC96940ACFC68F /* LanternSources */,
+			);
+			productName = LanternNDIHelper;
+			productReference = F8366196B99560FEE19AE0A8 /* LanternNDIHelper.xpc */;
+			productType = "com.apple.product-type.xpc-service";
+		};
+		7AC3392C4053E792C320FF69 /* Lantern */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8039D20FDCBB37B5FA7367FE /* Build configuration list for PBXNativeTarget "Lantern" */;
+			buildPhases = (
+				3BA90EC7E860C7A0FCFA0450 /* SwiftLint */,
+				5819480AA67FBF9F9AD02837 /* Sources */,
+				BE45F1990102F0FA49B00506 /* Resources */,
+				311FD84E713615FA6DFE6D40 /* CopyFiles */,
+				666E5D99094D7A2308DE4B42 /* Frameworks */,
+				F9F8FA75B311616147A6D7C9 /* Install relaunch watchdog */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D7FFB3BFBC926F4CC03DC166 /* PBXTargetDependency */,
+				EC5C6E95C5C06983FB00EF3B /* PBXTargetDependency */,
+			);
+			name = Lantern;
+			packageProductDependencies = (
+				8F0DBFE23B44A4D2673ED49E /* LanternCore */,
+				FD039F6798921939CFD113D7 /* LanternSources */,
+				E20EFD781B56710DA3DAC7D5 /* LanternCompositor */,
+				BF525222B12A6876A4121406 /* LanternAudio */,
+				E90C9F56736104EBE1E89DC9 /* LanternOutput */,
+				DA377ED4F3C012B1312399B2 /* LanternControl */,
+				2759182F6ED04500003EAD66 /* LanternIntegrations */,
+				97E01CAEA12C51C2AAF4EB42 /* LanternEngine */,
+			);
+			productName = Lantern;
+			productReference = CF0D7C16F90B36C75E0A17B4 /* Lantern.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1FD4793E620B03F69A351D37 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					085477218036F03C9EA3CAD3 = {
+						ProvisioningStyle = Automatic;
+					};
+					1C31A4484BD8CB2716C40DAB = {
+						ProvisioningStyle = Automatic;
+					};
+					7AC3392C4053E792C320FF69 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7D7901651FC54F16ABF43E76 /* Build configuration list for PBXProject "Lantern" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 79A51CEB4B09484E37E947FF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				221E7232D9ABEE330EB2E332 /* XCLocalSwiftPackageReference "LanternKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 37CFF0C205492DEA6A25466B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7AC3392C4053E792C320FF69 /* Lantern */,
+				1C31A4484BD8CB2716C40DAB /* LanternNDIHelper */,
+				085477218036F03C9EA3CAD3 /* LanternNDIHelperB */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE45F1990102F0FA49B00506 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCACC40BDF1D2C7977D5423D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		3BA90EC7E860C7A0FCFA0450 /* SwiftLint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = SwiftLint;
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Section 7.1 coding rules. Fails the build on a violation when\n# SwiftLint is installed (brew install swiftlint); warns otherwise.\nexport PATH=\"/opt/homebrew/bin:$PATH\"\nif command -v swiftlint >/dev/null 2>&1; then\n  swiftlint lint --strict --config \"${SRCROOT}/.swiftlint.yml\" \"${SRCROOT}/Lantern\" \"${SRCROOT}/LanternNDIHelper\" \"${SRCROOT}/LanternKit/Sources\"\nelse\n  echo \"warning: SwiftLint isn't installed, so the section 7.1 rules weren't checked (brew install swiftlint)\"\nfi\n";
+		};
+		F9F8FA75B311616147A6D7C9 /* Install relaunch watchdog */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Install relaunch watchdog";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The launchd agent (plan 7.4) must live inside the bundle for SMAppService.\nset -e\nAGENTS=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LaunchAgents\"\nmkdir -p \"$AGENTS\"\ncp \"${SRCROOT}/Lantern/Support/nz.co.cityonahill.Lantern.watchdog.plist\" \"$AGENTS/\"\ncp \"${SRCROOT}/Lantern/Support/lantern-watchdog\" \"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Resources/lantern-watchdog\"\nchmod +x \"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Resources/lantern-watchdog\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1D98A9B6CAF89AE9C51F9081 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3CB5F96F44E9B397CD4D3BB7 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D63B8104E8C76C88926AE49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1CE16623700973BFEB5A010A /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5819480AA67FBF9F9AD02837 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C5357E1ABEF582AABEEE0E8 /* Advice.swift in Sources */,
+				7478389E74EE89434BFEC05E /* AppModel+CameraPicture.swift in Sources */,
+				A610BD8947EFDA8AEBD84430 /* AppModel.swift in Sources */,
+				3F35D759BFB38A80F08E78FB /* Banners.swift in Sources */,
+				B9B7CD96FCB8A5BDE8449295 /* CameraControls.swift in Sources */,
+				C67DCFC3DCE8E5663571DDC3 /* CameraHelperTest.swift in Sources */,
+				4460AC402B5D301A89325E7F /* CameraInspector.swift in Sources */,
+				9FDCCA0DC1183420DFBB334F /* CameraPicture.swift in Sources */,
+				58FAD4E4EB58507DEE243D6F /* Diagnostics.swift in Sources */,
+				B1F20A571A71EA47CE22117A /* HealthDetail.swift in Sources */,
+				8E2E114B7817228471F733D3 /* LanternApp.swift in Sources */,
+				236650B1CBC6F7C4EBE88DF0 /* LayoutModeView.swift in Sources */,
+				30AFBBC7F7A3305FE56BD656 /* LiveControls.swift in Sources */,
+				733641495DA584611F56AB9D /* MainView.swift in Sources */,
+				145D023A68CCA80EB79F01D0 /* MetalPreviewView.swift in Sources */,
+				556EB173BD84F4CFAE71DF15 /* Meter.swift in Sources */,
+				E18A4F8D9C0909EB888BEB68 /* ProgramMonitor.swift in Sources */,
+				94919EE340D5EA959F4EEED3 /* SceneStrip.swift in Sources */,
+				4C5AC7730FEF624A57A241D8 /* SettingsView.swift in Sources */,
+				C76D389EA34758FF4EAA0E01 /* SetupAssistant.swift in Sources */,
+				9B0ABFEE19D4B747169641E5 /* SetupView.swift in Sources */,
+				204F8B207253EF658EDB5484 /* Snapshots.swift in Sources */,
+				6D5B5A7B438092F44F65FA1E /* SundayChecklist.swift in Sources */,
+				2807EFEE223366D400E07714 /* Support.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D7FFB3BFBC926F4CC03DC166 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1C31A4484BD8CB2716C40DAB /* LanternNDIHelper */;
+			targetProxy = ECA3DC7DADA6943C48DCCE2E /* PBXContainerItemProxy */;
+		};
+		EC5C6E95C5C06983FB00EF3B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 085477218036F03C9EA3CAD3 /* LanternNDIHelperB */;
+			targetProxy = 2B7282E4CB0A0B8FD254098D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2983E8D91A419847E9E34921 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4D66DB5086E8C8CDD47E1077 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lantern/Support/Lantern.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Lantern/Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern;
+				PRODUCT_NAME = Lantern;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5DADDDFEC91D720B50BE7676 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanternNDIHelper/LanternNDIHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LanternNDIHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern.NDIHelper;
+				PRODUCT_NAME = LanternNDIHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		645DE6D4217302FEDE9C5423 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanternNDIHelper/LanternNDIHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LanternNDIHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern.NDIHelperB;
+				PRODUCT_NAME = LanternNDIHelperB;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		903938CA7763D49AED45A64D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanternNDIHelper/LanternNDIHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LanternNDIHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern.NDIHelperB;
+				PRODUCT_NAME = LanternNDIHelperB;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		BB39F562FFDD93956CF0AF3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		D64EF355181C3449A0F3FAD4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Lantern/Support/Lantern.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Lantern/Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern;
+				PRODUCT_NAME = Lantern;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FA6FB4DB31BDCB069179017D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanternNDIHelper/LanternNDIHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LanternNDIHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern.NDIHelper;
+				PRODUCT_NAME = LanternNDIHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4FF5051FE6EAB98E0C1E8867 /* Build configuration list for PBXNativeTarget "LanternNDIHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA6FB4DB31BDCB069179017D /* Debug */,
+				5DADDDFEC91D720B50BE7676 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7D7901651FC54F16ABF43E76 /* Build configuration list for PBXProject "Lantern" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2983E8D91A419847E9E34921 /* Debug */,
+				BB39F562FFDD93956CF0AF3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8039D20FDCBB37B5FA7367FE /* Build configuration list for PBXNativeTarget "Lantern" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D64EF355181C3449A0F3FAD4 /* Debug */,
+				4D66DB5086E8C8CDD47E1077 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CC77351ED325AB0F6C91AE8F /* Build configuration list for PBXNativeTarget "LanternNDIHelperB" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				645DE6D4217302FEDE9C5423 /* Debug */,
+				903938CA7763D49AED45A64D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		221E7232D9ABEE330EB2E332 /* XCLocalSwiftPackageReference "LanternKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = LanternKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2759182F6ED04500003EAD66 /* LanternIntegrations */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternIntegrations;
+		};
+		5B37B500B55C90303016A901 /* LanternCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternCore;
+		};
+		8F0DBFE23B44A4D2673ED49E /* LanternCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternCore;
+		};
+		97E01CAEA12C51C2AAF4EB42 /* LanternEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternEngine;
+		};
+		B407443849C201F8960ADE8A /* LanternCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternCore;
+		};
+		BF525222B12A6876A4121406 /* LanternAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternAudio;
+		};
+		DA377ED4F3C012B1312399B2 /* LanternControl */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternControl;
+		};
+		E20EFD781B56710DA3DAC7D5 /* LanternCompositor */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternCompositor;
+		};
+		E90C9F56736104EBE1E89DC9 /* LanternOutput */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternOutput;
+		};
+		F86A7E0ED3CC96940ACFC68F /* LanternSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternSources;
+		};
+		FC6EEC869F7AC0C0C1DF937C /* LanternSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternSources;
+		};
+		FD039F6798921939CFD113D7 /* LanternSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LanternSources;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1FD4793E620B03F69A351D37 /* Project object */;
+}

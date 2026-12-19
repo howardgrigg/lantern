@@ -1,0 +1,25 @@
+# Plan section 7.1: no force-unwraps, try!, fatalError, precondition or as!
+# in app code. Tests and spikes may use them.
+only_rules:
+  - force_unwrapping
+  - force_try
+  - force_cast
+  - custom_rules
+excluded:
+  - LanternKit/Tests
+  - LanternKit/Spikes
+  - LanternKit/.build
+custom_rules:
+  no_fatal_error:
+    name: "No fatalError"
+    regex: '\bfatalError\s*\('
+    message: "Errors become health states, never crashes (plan 7.1)."
+    severity: error
+  no_precondition:
+    name: "No precondition"
+    regex: '\b(precondition|preconditionFailure|assertionFailure)\s*\('
+    message: "Errors become health states, never crashes (plan 7.1)."
+    severity: error
+force_unwrapping: error
+force_try: error
+force_cast: error
