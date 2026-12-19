@@ -67,6 +67,8 @@ final class AppModel {
     private(set) var isGoingLive = false
     /// End Stream pressed: the delay is playing out to YouTube.
     private(set) var isEndingStream = false
+    /// Going live, live or ending: no update checks or prompts (see Updater).
+    var isStreamBusy: Bool { isLive || isGoingLive || isEndingStream }
     private(set) var broadcast: YouTubeBroadcast?
     /// What YouTube says it's receiving, polled every 30 s while live.
     private(set) var youtubeHealth: YouTubeStreamHealth?

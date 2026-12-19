@@ -501,6 +501,7 @@ struct ScenesSettingsTab: View {
 
 struct AdvancedSettingsTab: View {
     @Environment(AppModel.self) private var model
+    @Environment(Updater.self) private var updater
     @State private var issues: [ValidationIssue] = []
     @State private var confirmReset = false
 
@@ -520,6 +521,26 @@ struct AdvancedSettingsTab: View {
                 Text("Recommended. If the NDI software crashes, only the helper stops and Lantern restarts it while the stream carries on. Changes take effect next time Lantern opens.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+            if updater.isConfigured {
+                Section("Updates") {
+                    Toggle("Check for updates automatically", isOn: Binding(
+                        get: { updater.automaticallyChecks },
+                        set: { updater.automaticallyChecks = $0 }
+                    ))
+                    HStack {
+                        Button("Check Now") { updater.checkForUpdates() }
+                            .disabled(!updater.canCheckForUpdates || model.isStreamBusy)
+                        if let last = updater.lastChecked {
+                            Text("Last checked \(last.formatted(.relative(presentation: .named)))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Text("Lantern checks once a day and asks before installing anything. It never checks or asks while it's live.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             Section("Settings file") {
                 HStack {

@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		10D0359B19A2413C0F575191 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 68D0387A8A72541BC2FC7176 /* Sparkle */; };
 		11D13FB603B291D739D590E8 /* LanternIntegrations in Frameworks */ = {isa = PBXBuildFile; productRef = 2759182F6ED04500003EAD66 /* LanternIntegrations */; };
 		145D023A68CCA80EB79F01D0 /* MetalPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C1EF6C294037A000EB74D3 /* MetalPreviewView.swift */; };
 		1CE16623700973BFEB5A010A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0579D23D202FF9C2838F7D7B /* main.swift */; };
 		204F8B207253EF658EDB5484 /* Snapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEED56CFB2685450A06BF969 /* Snapshots.swift */; };
 		236650B1CBC6F7C4EBE88DF0 /* LayoutModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8982FD0FCA7E8E540CF805AF /* LayoutModeView.swift */; };
 		26E149A495F0835B51929B2F /* LanternEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 97E01CAEA12C51C2AAF4EB42 /* LanternEngine */; };
+		26F19AE6F2E28B6930BD0A91 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6547581E9B4786D28720A282 /* Updater.swift */; };
 		2807EFEE223366D400E07714 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = B583AE34ACB3B2B8962EDAA3 /* Support.swift */; };
 		30AFBBC7F7A3305FE56BD656 /* LiveControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3DD8515B0FAB830C78B6AB /* LiveControls.swift */; };
 		3CB5F96F44E9B397CD4D3BB7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0579D23D202FF9C2838F7D7B /* main.swift */; };
@@ -34,6 +36,7 @@
 		9B0ABFEE19D4B747169641E5 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59CBD28B9B5086E3F5CE1976 /* SetupView.swift */; };
 		9FDCCA0DC1183420DFBB334F /* CameraPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE7CA527277AEBD03E60A7E /* CameraPicture.swift */; };
 		A610BD8947EFDA8AEBD84430 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF1751CD84BBB63A6751F75 /* AppModel.swift */; };
+		A913B25B5A34B3A64816B2B6 /* Lantern.icon in Resources */ = {isa = PBXBuildFile; fileRef = 817923D36291413B77622B31 /* Lantern.icon */; };
 		AA69BE6F58926A19BF955964 /* LanternNDIHelperB.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = 50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		ABE3DFB52C3AC92D1727022D /* LanternNDIHelper.xpc in CopyFiles */ = {isa = PBXBuildFile; fileRef = F8366196B99560FEE19AE0A8 /* LanternNDIHelper.xpc */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B1F20A571A71EA47CE22117A /* HealthDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BAB434632E4C5F0701B4DE /* HealthDetail.swift */; };
@@ -94,11 +97,13 @@
 		47C4D74ACB6601474E64082D /* CameraInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraInspector.swift; sourceTree = "<group>"; };
 		50853918073AEB7B3D12F6F4 /* LanternNDIHelperB.xpc */ = {isa = PBXFileReference; explicitFileType = "wrapper.xpc-service"; includeInIndex = 0; path = LanternNDIHelperB.xpc; sourceTree = BUILT_PRODUCTS_DIR; };
 		59CBD28B9B5086E3F5CE1976 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		6547581E9B4786D28720A282 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
 		67CD30C8921055F3A4829650 /* LanternApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanternApp.swift; sourceTree = "<group>"; };
 		68C1EF6C294037A000EB74D3 /* MetalPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalPreviewView.swift; sourceTree = "<group>"; };
 		6C7683C2F005C7B581D92B80 /* Advice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Advice.swift; sourceTree = "<group>"; };
 		6CC5CC2E7DDE09CA2E94E7BB /* LanternKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LanternKit; path = LanternKit; sourceTree = SOURCE_ROOT; };
 		7CF3433072C62A19BB9831C6 /* lantern-watchdog */ = {isa = PBXFileReference; path = "lantern-watchdog"; sourceTree = "<group>"; };
+		817923D36291413B77622B31 /* Lantern.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Lantern.icon; sourceTree = "<group>"; };
 		8982FD0FCA7E8E540CF805AF /* LayoutModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutModeView.swift; sourceTree = "<group>"; };
 		8CF1751CD84BBB63A6751F75 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		917BF4D06EC3189BB2635A7D /* SundayChecklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SundayChecklist.swift; sourceTree = "<group>"; };
@@ -130,6 +135,7 @@
 				C981AA1F13861DDADF8AA76A /* LanternControl in Frameworks */,
 				11D13FB603B291D739D590E8 /* LanternIntegrations in Frameworks */,
 				26E149A495F0835B51929B2F /* LanternEngine in Frameworks */,
+				10D0359B19A2413C0F575191 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -158,6 +164,7 @@
 			isa = PBXGroup;
 			children = (
 				E0EF35A49516F36127E1A0A7 /* Assets.xcassets */,
+				817923D36291413B77622B31 /* Lantern.icon */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -181,6 +188,7 @@
 				67CD30C8921055F3A4829650 /* LanternApp.swift */,
 				AEED56CFB2685450A06BF969 /* Snapshots.swift */,
 				B583AE34ACB3B2B8962EDAA3 /* Support.swift */,
+				6547581E9B4786D28720A282 /* Updater.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -351,6 +359,7 @@
 				DA377ED4F3C012B1312399B2 /* LanternControl */,
 				2759182F6ED04500003EAD66 /* LanternIntegrations */,
 				97E01CAEA12C51C2AAF4EB42 /* LanternEngine */,
+				68D0387A8A72541BC2FC7176 /* Sparkle */,
 			);
 			productName = Lantern;
 			productReference = CF0D7C16F90B36C75E0A17B4 /* Lantern.app */;
@@ -366,12 +375,15 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					085477218036F03C9EA3CAD3 = {
+						DevelopmentTeam = 2R53HYKRFR;
 						ProvisioningStyle = Automatic;
 					};
 					1C31A4484BD8CB2716C40DAB = {
+						DevelopmentTeam = 2R53HYKRFR;
 						ProvisioningStyle = Automatic;
 					};
 					7AC3392C4053E792C320FF69 = {
+						DevelopmentTeam = 2R53HYKRFR;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -386,6 +398,7 @@
 			mainGroup = 79A51CEB4B09484E37E947FF;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				D178DA5278F2011D6E6F0DF2 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				221E7232D9ABEE330EB2E332 /* XCLocalSwiftPackageReference "LanternKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -406,6 +419,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BCACC40BDF1D2C7977D5423D /* Assets.xcassets in Resources */,
+				A913B25B5A34B3A64816B2B6 /* Lantern.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -497,6 +511,7 @@
 				204F8B207253EF658EDB5484 /* Snapshots.swift in Sources */,
 				6D5B5A7B438092F44F65FA1E /* SundayChecklist.swift in Sources */,
 				2807EFEE223366D400E07714 /* Support.swift in Sources */,
+				26F19AE6F2E28B6930BD0A91 /* Updater.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -552,6 +567,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2R53HYKRFR;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -585,7 +601,7 @@
 		4D66DB5086E8C8CDD47E1077 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Lantern;
 				CODE_SIGN_ENTITLEMENTS = Lantern/Support/Lantern.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -601,6 +617,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern;
 				PRODUCT_NAME = Lantern;
 				SDKROOT = macosx;
+				SPARKLE_FEED_URL = "https://github.com/howardgrigg/lantern/releases/latest/download/appcast.xml";
+				SPARKLE_PUBLIC_KEY = "UER8upgon7LJfOuaf81LVIfwcyAlZGOkqXEGpT+UMlQ=";
 			};
 			name = Release;
 		};
@@ -706,6 +724,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2R53HYKRFR;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -732,7 +751,7 @@
 		D64EF355181C3449A0F3FAD4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Lantern;
 				CODE_SIGN_ENTITLEMENTS = Lantern/Support/Lantern.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -748,6 +767,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = nz.co.cityonahill.Lantern;
 				PRODUCT_NAME = Lantern;
 				SDKROOT = macosx;
+				SPARKLE_FEED_URL = "https://github.com/howardgrigg/lantern/releases/latest/download/appcast.xml";
+				SPARKLE_PUBLIC_KEY = "UER8upgon7LJfOuaf81LVIfwcyAlZGOkqXEGpT+UMlQ=";
 			};
 			name = Debug;
 		};
@@ -821,6 +842,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		D178DA5278F2011D6E6F0DF2 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		2759182F6ED04500003EAD66 /* LanternIntegrations */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -829,6 +861,11 @@
 		5B37B500B55C90303016A901 /* LanternCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LanternCore;
+		};
+		68D0387A8A72541BC2FC7176 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D178DA5278F2011D6E6F0DF2 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 		8F0DBFE23B44A4D2673ED49E /* LanternCore */ = {
 			isa = XCSwiftPackageProductDependency;

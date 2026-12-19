@@ -241,7 +241,39 @@ None of layer 1 or 2 has met the real camera yet. Check first, at church:
 
 When the broadcast is prepared, Lantern takes the series artwork from Lampstand: the 16:9 picture (`series_artwork_wide`, the website banner) if the series has one, else the square one (`series_artwork`). `YouTubeThumbnail` resizes a wide picture to 1280×720, or puts a square one over a blurred, darkened copy of itself, then Lantern calls `thumbnails.set`. This happens once per broadcast and picture (remembered in UserDefaults). YouTube only allows custom thumbnails on verified channels; a refusal is logged and shown next to *Broadcast ready*, and YouTube picks a frame as usual. Toggle: Settings › Stream › *Use the series artwork as the thumbnail*. `LANTERN_THUMB_IN=art.jpg LANTERN_THUMB_OUT=thumb.jpg swift test --filter ThumbnailTests` renders one to look at.
 
+## Releasing
+
+`scripts/release.sh` builds a copy for other Macs: it runs the tests, archives, signs with Developer ID (Xcode's cloud-managed certificate for team 2R53HYKRFR, so Xcode must be signed in to that team), notarises and staples the app, then wraps it in `build/release/Lantern-<version>.dmg`, which is notarised and stapled too. It needs notary credentials in the Keychain once per Mac:
+
+```
+xcrun notarytool store-credentials lantern-notary --apple-id <your Apple ID> --team-id 2R53HYKRFR
+```
+
+That asks for an app-specific password (account.apple.com › Sign-In and Security › App-Specific Passwords). Bump `MARKETING_VERSION` **and** `CURRENT_PROJECT_VERSION` in `project.yml` for each release: Sparkle compares the build number, and the script refuses to build one that isn't higher than the published release.
+
+### Updates (Sparkle)
+
+Installed copies update themselves with [Sparkle](https://sparkle-project.org) 2.11.0, pinned like HaishinKit. `Lantern/App/Updater.swift` wraps it:
+
+- Lantern checks once a day (`SUScheduledCheckInterval`) and Sparkle asks before installing. You can also use **Lantern › Check for Updates…** or Settings › Advanced › Updates.
+- **Never while live.** The delegate refuses every check while Lantern is going live, live or ending a stream (`AppModel.isStreamBusy`), and the menu item is disabled. Install and Relaunch quits the ordinary way, so the typed END confirmation still guards a stream as a last resort.
+- Debug builds don't check in the background. Check for Updates… still works for testing.
+- If `SUPublicEDKey` or `SUFeedURL` is empty, updates are switched off and the menu item is hidden.
+
+The feed is `SPARKLE_FEED_URL` in `project.yml`: `https://github.com/howardgrigg/lantern/releases/latest/download/appcast.xml`, the `appcast.xml` attached to the newest GitHub release. **The repository must be public** (or releases moved to a public repo with `LANTERN_REPO=owner/repo`), because Sparkle downloads without signing in. The appcast lists only the newest release.
+
+`scripts/release.sh` signs the disk image with the EdDSA private key in the login Keychain (Sparkle's default `ed25519` account, shared with other apps signed on this Mac) and writes `build/release/appcast.xml`. `scripts/release.sh --publish` then creates the `v<version>` GitHub release with both files attached (needs `gh auth login`). Without `--publish` it stops there, and you can attach the files by hand.
+
+The public half of the key is `SPARKLE_PUBLIC_KEY` in `project.yml`. **Back up the private key:** without it, installed copies can't be updated, ever. Sparkle's tools are in `build/spm/artifacts/sparkle/Sparkle/bin` after a release build or `xcodebuild -resolvePackageDependencies -clonedSourcePackagesDirPath build/spm`:
+
+```
+generate_keys -x lantern-sparkle-key.txt   # export, keep it in a password manager
+generate_keys -f lantern-sparkle-key.txt   # import on another Mac that will build releases
+``` The app isn't sandboxed and has the hardened runtime with two exceptions: microphone input and `disable-library-validation`, because the NDI runtime is a separately signed library loaded at run time, in both camera helpers too.
+
 ## Where this deviates from the plan (on purpose)
+
+- **Sparkle is a third dependency** besides the NDI runtime and HaishinKit (§2). It's pinned to an exact version and only offers updates we publish, so "nothing changes unless we change it" still holds. It never runs a check while live.
 
 - **Recording uses the older AVAssetWriter API** (`AVAssetWriterInput.append`, `isReadyForMoreMediaData`). It's deprecated in macOS 27 in favour of `inputReceiver(for:)` and async appends, but the old API is well understood with fragmented MP4 and can't suspend the delivery queue. The deprecation warnings are expected; revisit once the new API has had a release or two.
 - **The stream runs 5 s behind the program** (not in the plan), for the loudness leveller. See above.

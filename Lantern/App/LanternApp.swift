@@ -6,6 +6,7 @@ import SwiftUI
 struct LanternApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var model = AppModel()
+    @State private var updater = Updater()
 
     var body: some Scene {
         Window("Lantern", id: "main") {
@@ -16,11 +17,13 @@ struct LanternApp: App {
                     #if DEBUG
                     if Snapshots.folder != nil || CameraHelperTest.requested { return }
                     #endif
+                    updater.isBusy = { [model] in model.isStreamBusy }
+                    updater.start()
                     model.start()
                 }
         }
         .defaultSize(width: 1440, height: 900)
-        .commands { LanternCommands(model: model) }
+        .commands { LanternCommands(model: model, updater: updater) }
 
         Window("Layout", id: "layout") {
             LayoutModeView()
@@ -42,6 +45,7 @@ struct LanternApp: App {
         Settings {
             SettingsView()
                 .environment(model)
+                .environment(updater)
         }
     }
 }
@@ -101,11 +105,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 struct LanternCommands: Commands {
     let model: AppModel
+    let updater: Updater
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
             Button("About Lantern") { openWindow(id: "about") }
+            if updater.isConfigured {
+                Button("Check for Updates…") { updater.checkForUpdates() }
+                    .disabled(!updater.canCheckForUpdates || model.isStreamBusy)
+            }
             Button("Setup Assistant…") { model.showSetupAssistant = true }
                 .disabled(model.isLive)
         }
@@ -169,7 +178,7 @@ struct AboutView: View {
             Text("NDI® is a registered trademark of Vizrt NDI AB.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("Streaming via HaishinKit (BSD 3-Clause).")
+            Text("Streaming via HaishinKit (BSD 3-Clause). Updates via Sparkle (MIT).")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

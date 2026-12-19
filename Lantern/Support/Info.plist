@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en-NZ</string>
+	<key>CFBundleDisplayName</key>
+	<string>Lantern</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -11,8 +13,6 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Lantern</string>
-	<key>CFBundleDisplayName</key>
 	<string>Lantern</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
@@ -24,23 +24,33 @@
 	<string>public.app-category.video</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
-	<key>NSHumanReadableCopyright</key>
-	<string>City on a Hill. NDI® is a registered trademark of Vizrt NDI AB.</string>
-	<key>NSPrincipalClass</key>
-	<string>NSApplication</string>
 	<key>LSSupportsAutomaticTermination</key>
 	<false/>
-	<key>NSSupportsSuddenTermination</key>
-	<false/>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>Lantern finds and controls the NDI camera on the church network.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_ndi._tcp</string>
 	</array>
+	<key>NSHumanReadableCopyright</key>
+	<string>City on a Hill. NDI® is a registered trademark of Vizrt NDI AB.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Lantern finds and controls the NDI camera on the church network.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Lantern streams the desk mix that comes in over the X32 USB interface.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>Lantern captures Proclaim's slides from the second display.</string>
+	<key>NSSupportsSuddenTermination</key>
+	<false/>
+	<key>SUFeedURL</key>
+	<string>$(SPARKLE_FEED_URL)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(SPARKLE_PUBLIC_KEY)</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
 </dict>
 </plist>

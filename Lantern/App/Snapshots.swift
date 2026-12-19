@@ -36,7 +36,7 @@ enum Snapshots {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let suffix = appearance == .darkAqua ? "dark" : "light"
         func shot<V: View>(_ name: String, _ size: CGSize, _ view: V) {
-            render(view.environment(model), size: size, appearance: appearance, to: dir.appending(path: "\(name)-\(suffix).png"))
+            render(view.environment(model).environment(Updater()), size: size, appearance: appearance, to: dir.appending(path: "\(name)-\(suffix).png"))
         }
         loadDemoStills(model)
         model.snapshotScheme = appearance == .darkAqua ? .dark : .light
@@ -45,7 +45,7 @@ enum Snapshots {
         // The main window is rendered in a real (invisible) window so the
         // toolbar and inspector are included.
         func windowShot<V: View>(_ name: String, _ view: V) {
-            renderWindow(view.environment(model), size: CGSize(width: 1440, height: 900), appearance: appearance,
+            renderWindow(view.environment(model).environment(Updater()), size: CGSize(width: 1440, height: 900), appearance: appearance,
                          to: dir.appending(path: "\(name)-\(suffix).png"))
         }
         windowShot("main-idle", MainView())
