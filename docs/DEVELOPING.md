@@ -243,13 +243,9 @@ When the broadcast is prepared, Lantern takes the series artwork from Lampstand:
 
 ## Releasing
 
-`scripts/release.sh` builds a copy for other Macs: it runs the tests, archives, signs with Developer ID (Xcode's cloud-managed certificate for team 2R53HYKRFR, so Xcode must be signed in to that team), notarises and staples the app, then wraps it in `build/release/Lantern-<version>.dmg`, which is notarised and stapled too. It needs notary credentials in the Keychain once per Mac:
+`scripts/release.sh` builds a copy for other Macs: it runs the tests, archives, signs with Developer ID and has Apple notarise the app, then staples it and wraps it in `build/release/Lantern-<version>.dmg`. Signing and notarising both go through the account Xcode is signed in to (Settings › Accounts, on team 2R53HYKRFR), the same way Distribute App does in the Organizer, so there's no `notarytool` setup or app-specific password. The disk image isn't notarised itself. It doesn't need to be: Gatekeeper checks the stapled app inside, and Sparkle opens the image itself.
 
-```
-xcrun notarytool store-credentials lantern-notary --apple-id <your Apple ID> --team-id 2R53HYKRFR
-```
-
-That asks for an app-specific password (account.apple.com › Sign-In and Security › App-Specific Passwords). Bump `MARKETING_VERSION` **and** `CURRENT_PROJECT_VERSION` in `project.yml` for each release: Sparkle compares the build number, and the script refuses to build one that isn't higher than the published release.
+Bump `MARKETING_VERSION` **and** `CURRENT_PROJECT_VERSION` in `project.yml` for each release: Sparkle compares the build number, and the script refuses to build one that isn't higher than the published release.
 
 ### Updates (Sparkle)
 
