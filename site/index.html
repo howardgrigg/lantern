@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern: streaming the Sunday service from a Mac</title>
+<meta name="description" content="Lantern is a native macOS app that puts together the camera, the slides and the desk sound, then streams the Sunday service to YouTube and records it.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  :root {
+    --bg: #070a1c;
+    --bg-2: #0f1533;
+    --text: #e9ecf5;
+    --muted: #9aa3bf;
+    --glow: #ffb547;
+    --glow-2: #ff8a3d;
+    --line: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--text);
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, #1a2452 0%, var(--bg) 70%) no-repeat, var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--glow); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { text-align: center; padding: 88px 0 48px; }
+  header img.icon { width: 148px; height: 148px; filter: drop-shadow(0 16px 40px rgba(255, 170, 60, 0.25)); }
+  h1 { font-size: 56px; letter-spacing: -0.02em; margin: 16px 0 8px; font-weight: 700; }
+  .tagline { font-size: 22px; color: var(--muted); margin: 0 auto 32px; max-width: 34em; }
+
+  .download {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 999px;
+    background: linear-gradient(180deg, var(--glow), var(--glow-2));
+    color: #1b1203; font-weight: 600; font-size: 18px; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(255, 150, 50, 0.3);
+  }
+  .download:hover { filter: brightness(1.06); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .shot { margin: 24px auto 0; }
+  .shot img {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  h2 { font-size: 32px; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .lead { color: var(--muted); margin: 0 0 40px; max-width: 40em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .split { display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: center; }
+  .split img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+  .split ol { padding-left: 1.2em; color: var(--muted); }
+  .split ol li { margin-bottom: 10px; }
+  .split ol strong { color: var(--text); }
+
+  .req { columns: 2; column-gap: 40px; padding-left: 1.2em; color: var(--muted); }
+  .req li { margin-bottom: 8px; break-inside: avoid; }
+
+  footer { padding: 40px 0 64px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--line); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 760px) {
+    header { padding-top: 56px; }
+    h1 { font-size: 42px; }
+    .tagline { font-size: 19px; }
+    .split { grid-template-columns: 1fr; }
+    .req { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <img class="icon" src="images/icon.png" alt="Lantern app icon" width="148" height="148">
+  <h1>Lantern</h1>
+  <p class="tagline">Puts the camera, the slides and the desk sound together, then streams the Sunday service to YouTube and records it. One Mac app that just works on a Sunday morning.</p>
+  <a class="download" id="download" href="https://github.com/howardgrigg/lantern/releases/latest">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+    <span id="download-label">Download for Mac</span>
+  </a>
+  <p class="meta"><span id="version">Latest release</span> · macOS 27 or later · Updates itself</p>
+</header>
+
+<div class="wrap shot">
+  <img src="images/live.png" alt="Lantern live: the preacher beside the slide on air, audio meters, and the six scene buttons" width="1100" height="815">
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>Made for volunteers</h2>
+    <p class="lead">Most Sundays you just press the scene pictures. Lantern looks after the rest and tells you in plain words when something needs a look.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Six scenes, six keys</h3>
+        <p>Pre-service, Proclaim full, Band, Band + lyrics, Sermon, Sermon + slide. Each button is a live preview of what you'll get. Proclaim can switch scenes for you with MIDI cues.</p>
+      </div>
+      <div class="card">
+        <h3>One light to watch</h3>
+        <p>Green is all good, orange means have a look, red means fix it now. Click it and every problem comes with what to do about it.</p>
+      </div>
+      <div class="card">
+        <h3>Keeps going</h3>
+        <p>The camera runs in its own helper process, and a crash brings Lantern back to the same broadcast. If something fails, Lantern restarts it while the stream carries on.</p>
+      </div>
+      <div class="card">
+        <h3>Even sound on the stream</h3>
+        <p>The stream runs 5 seconds behind, so Lantern hears what's coming and keeps the level even: down before the band starts, gently up for a quiet speaker.</p>
+      </div>
+      <div class="card">
+        <h3>PTZ camera control</h3>
+        <p>Presets with picture previews, a joystick, slow smooth moves while on air, one-press focus on the speaker and white balance from a sheet of paper.</p>
+      </div>
+      <div class="card">
+        <h3>Knows the service</h3>
+        <p>Title, passage, series and preacher come from Lampstand. Lantern sets up the YouTube broadcast, uses the series artwork as the thumbnail and records a copy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <h2>A Sunday with Lantern</h2>
+        <ol>
+          <li><strong>Open Lantern.</strong> It finds the NDI camera, the Proclaim display and the desk sound by itself.</li>
+          <li><strong>Work through the checklist.</strong> Lantern ticks off the steps it can check for itself, and the music plays before the service.</li>
+          <li><strong>Go Live</strong> about 10 minutes out. YouTube starts the broadcast automatically.</li>
+          <li><strong>Press the scenes</strong> through the service, or let Proclaim do it.</li>
+          <li><strong>Hold End Stream</strong> for 2 seconds. The recording is in Movies › Lantern.</li>
+        </ol>
+        <p class="lead" style="margin:0">Want to practise? <em>Practice Run</em> does everything except send it to YouTube.</p>
+      </div>
+      <img src="images/checklist.png" alt="Lantern's Sunday Checklist window, with two steps ticked" width="560" height="680">
+    </div>
+  </section>
+
+  <section>
+    <h2>What it needs</h2>
+    <ul class="req">
+      <li>A Mac with macOS 27 or later</li>
+      <li>An NDI PTZ camera, with the free NDI Tools installed on the Mac</li>
+      <li>A second display for the slides (Proclaim or anything else)</li>
+      <li>The desk mix over USB (for example an X32)</li>
+      <li>A YouTube channel. Sign in, or just use a stream key</li>
+      <li>Optional: Lampstand for the service details, MIDI cues from Proclaim</li>
+    </ul>
+    <p class="lead" style="margin-top:24px">Lantern checks for updates once a day and asks before installing. It never checks while you're live.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Lantern is built for City on a Hill. <a href="https://github.com/howardgrigg/lantern">Source on GitHub</a> · <a href="https://github.com/howardgrigg/lantern/releases">All releases</a></p>
+  <p>NDI® is a registered trademark of Vizrt NDI AB. Streaming via HaishinKit, updates via Sparkle.</p>
+</footer>
+
+<script>
+  // Point the button straight at the newest disk image; the plain link to
+  // the latest release still works if this fails.
+  fetch("https://api.github.com/repos/howardgrigg/lantern/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(release => {
+      const dmg = (release.assets || []).find(a => a.name.endsWith(".dmg"));
+      if (dmg) document.getElementById("download").href = dmg.browser_download_url;
+      const v = release.tag_name.replace(/^v/, "");
+      document.getElementById("download-label").textContent = "Download Lantern " + v;
+      document.getElementById("version").textContent = "Version " + v;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
